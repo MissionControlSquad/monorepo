@@ -13,7 +13,7 @@ networks:
 services:
   # ── PostgreSQL ───────────────────────────────────────────────────
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${PG_PASS}
@@ -42,7 +42,7 @@ services:
 
   # ── Redis ────────────────────────────────────────────────────────
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru --requirepass ${REDIS_PASS}
     volumes:
